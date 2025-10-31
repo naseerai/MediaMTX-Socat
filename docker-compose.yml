@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  socat:
+    image: alpine/socat
+    container_name: socat-multi
+    restart: unless-stopped
+    volumes:
+      - ./socat-scripts:/scripts   # Mount local scripts
+    command: sh /scripts/start-socat.sh
+
